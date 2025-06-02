@@ -23,6 +23,7 @@ class ApiKeyBase(SQLModel):
 
 
 class ApiKey(ApiKeyBase, table=True):  # type: ignore[call-arg]
+    __table_args__ = {"schema": "studio"}
     id: UUIDstr = Field(default_factory=uuid4, primary_key=True, unique=True)
     created_at: datetime | None = Field(
         default=None, sa_column=Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
@@ -30,7 +31,7 @@ class ApiKey(ApiKeyBase, table=True):  # type: ignore[call-arg]
     api_key: str = Field(index=True, unique=True)
     # User relationship
     # Delete API keys when user is deleted
-    user_id: UUIDstr = Field(index=True, foreign_key="user.id")
+    user_id: UUIDstr = Field(index=True, foreign_key="studio.user.id")
     user: "User" = Relationship(
         back_populates="api_keys",
     )

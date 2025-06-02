@@ -23,6 +23,7 @@ class VariableBase(SQLModel):
 
 
 class Variable(VariableBase, table=True):  # type: ignore[call-arg]
+
     id: UUID | None = Field(
         default_factory=uuid4,
         primary_key=True,
@@ -41,8 +42,10 @@ class Variable(VariableBase, table=True):  # type: ignore[call-arg]
     )
     default_fields: list[str] | None = Field(sa_column=Column(JSON))
     # foreign key to user table
-    user_id: UUID = Field(description="User ID associated with this variable", foreign_key="user.id")
+    user_id: UUID = Field(description="User ID associated with this variable", foreign_key="studio.user.id")
     user: "User" = Relationship(back_populates="variables")
+
+    __table_args__ = {"schema": "studio"}
 
 
 class VariableCreate(VariableBase):

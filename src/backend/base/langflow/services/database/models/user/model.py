@@ -23,6 +23,7 @@ class UserOptin(BaseModel):
 
 
 class User(SQLModel, table=True):  # type: ignore[call-arg]
+    __table_args__ = {"schema": "studio"}
     id: UUIDstr = Field(default_factory=uuid4, primary_key=True, unique=True)
     username: str = Field(index=True, unique=True)
     password: str = Field()

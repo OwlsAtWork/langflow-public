@@ -42,6 +42,7 @@ class TransactionBase(SQLModel):
 
 class TransactionTable(TransactionBase, table=True):  # type: ignore[call-arg]
     __tablename__ = "transaction"
+    __table_args__ = {"schema": "studio"}
     id: UUID | None = Field(default_factory=uuid4, primary_key=True)
 
 

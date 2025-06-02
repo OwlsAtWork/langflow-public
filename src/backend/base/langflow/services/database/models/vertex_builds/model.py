@@ -53,6 +53,7 @@ class VertexBuildBase(SQLModel):
 
 class VertexBuildTable(VertexBuildBase, table=True):  # type: ignore[call-arg]
     __tablename__ = "vertex_build"
+    __table_args__ = {"schema": "studio"}
     build_id: UUID | None = Field(default_factory=uuid4, primary_key=True)
 
 

@@ -191,12 +191,12 @@ class FlowBase(SQLModel):
 class Flow(FlowBase, table=True):  # type: ignore[call-arg]
     id: UUID = Field(default_factory=uuid4, primary_key=True, unique=True)
     data: dict | None = Field(default=None, sa_column=Column(JSON))
-    user_id: UUID | None = Field(index=True, foreign_key="user.id", nullable=True)
+    user_id: UUID | None = Field(index=True, foreign_key="studio.user.id", nullable=True)
     user: "User" = Relationship(back_populates="flows")
     icon: str | None = Field(default=None, nullable=True)
     tags: list[str] | None = Field(sa_column=Column(JSON), default=[])
     locked: bool | None = Field(default=False, nullable=True)
-    folder_id: UUID | None = Field(default=None, foreign_key="folder.id", nullable=True, index=True)
+    folder_id: UUID | None = Field(default=None, foreign_key="studio.folder.id", nullable=True, index=True)
     fs_path: str | None = Field(default=None, nullable=True)
     folder: Optional["Folder"] = Relationship(back_populates="flows")
 
@@ -214,6 +214,7 @@ class Flow(FlowBase, table=True):  # type: ignore[call-arg]
     __table_args__ = (
         UniqueConstraint("user_id", "name", name="unique_flow_name"),
         UniqueConstraint("user_id", "endpoint_name", name="unique_flow_endpoint_name"),
+        {"schema": "studio"},
     )
 
 

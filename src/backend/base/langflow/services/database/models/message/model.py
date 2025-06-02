@@ -115,6 +115,7 @@ class MessageBase(SQLModel):
 
 
 class MessageTable(MessageBase, table=True):  # type: ignore[call-arg]
+    __table_args__ = {"schema": "studio"}
     model_config = ConfigDict(validate_assignment=True, arbitrary_types_allowed=True)
     __tablename__ = "message"
     id: UUID = Field(default_factory=uuid4, primary_key=True)
